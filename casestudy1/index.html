@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartRetail - Retail Store Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>🛒 SmartRetail</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#products" class="nav-link" data-page="products">Products</a></li>
+                <li><a href="#cart" class="nav-link" data-page="cart">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">About Us</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                <li><a href="#login" class="nav-link" id="login-link">Login</a></li>
+                <li><a href="#signup" class="nav-link" id="signup-link">Signup</a></li>
+                <li><a href="#" class="nav-link" id="logout-link" style="display: none;">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="home" class="page active">
+            <div class="hero">
+                <h1>Welcome to SmartRetail</h1>
+                <p>Fresh products at your fingertips!</p>
+            </div>
+            
+            <div class="categories">
+                <h2>Featured Categories</h2>
+                <div class="category-grid">
+                    <div class="category-card">
+                        <h3>🍎 Fruits</h3>
+                        <p>Fresh and juicy fruits</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>🥬 Vegetables</h3>
+                        <p>Farm-fresh vegetables</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>🌶️ Spices</h3>
+                        <p>Authentic spices</p>
+                    </div>
+                    <div class="category-card">
+                        <h3>🌾 Millets</h3>
+                        <p>Healthy millets</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="offers">
+                <h2>Today's Offers</h2>
+                <div class="offer-card">
+                    <h3>🎉 20% OFF on Fruits</h3>
+                    <p>Use code: FRUIT20</p>
+                </div>
+                <div class="offer-card">
+                    <h3>🎉 Buy 2 Get 1 on Vegetables</h3>
+                    <p>Limited time offer</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="page">
+            <h1>Our Products</h1>
+            
+            <div class="search-filter">
+                <input type="text" id="search-input" placeholder="Search products...">
+                <select id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="fruits">Fruits</option>
+                    <option value="vegetables">Vegetables</option>
+                    <option value="spices">Spices</option>
+                    <option value="millets">Millets</option>
+                </select>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart" class="page">
+            <h1>Shopping Cart</h1>
+            <div id="cart-items">
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (10%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+                <button class="btn-primary" onclick="showPage('billing')">Proceed to Checkout</button>
+            </div>
+        </section>
+
+        <section id="login" class="page">
+            <div class="form-container">
+                <h1>Login</h1>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password:</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p>Don't have an account? <a href="#" onclick="showPage('signup')">Signup here</a></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="signup" class="page">
+            <div class="form-container">
+                <h1>Sign Up</h1>
+                <form id="signup-form">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name:</label>
+                        <input type="text" id="signup-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email:</label>
+                        <input type="email" id="signup-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password:</label>
+                        <input type="password" id="signup-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-confirm">Confirm Password:</label>
+                        <input type="password" id="signup-confirm" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                    <p>Already have an account? <a href="#" onclick="showPage('login')">Login here</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Billing Page -->
+        <section id="billing" class="page">
+            <h1>Billing & Checkout</h1>
+            <div class="billing-container">
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div id="billing-items">
+                    </div>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="billing-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (10%):</span>
+                        <span id="billing-tax">$0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="billing-total">$0.00</span>
+                    </div>
+                    <button class="btn-primary" onclick="printBill()">Print Bill</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page">
+            <h1>About SmartRetail</h1>
+            <div class="about-content">
+                <h2>Our Story</h2>
+                <p>SmartRetail started in 2020 with a simple mission: to provide fresh, quality products to every household. We believe in sustainable farming and supporting local farmers.</p>
+                
+                <h2>Our Mission</h2>
+                <p>To make fresh produce accessible to everyone while supporting local agriculture and promoting healthy eating habits.</p>
+                
+                <h2>Our Vision</h2>
+                <p>To become the most trusted retail store known for quality, freshness, and customer satisfaction.</p>
+                
+                <h2>Our Policies</h2>
+                <ul>
+                    <li>Return Policy: 100% satisfaction guaranteed</li>
+                    <li>Shipping: Free delivery on orders above $50</li>
+                    <li>Privacy: Your data is secure with us</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="page">
+            <div class="form-container">
+                <h1>Contact Us</h1>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="contact-name">Name:</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email:</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message:</label>
+                        <textarea id="contact-message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SmartRetail</h3>
+                <p>Your trusted retail store</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#" onclick="showPage('home')">Home</a></li>
+                    <li><a href="#" onclick="showPage('products')">Products</a></li>
+                    <li><a href="#" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <p>📍 123 Main Street, City</p>
+                <p>📧 info@smartretail.com</p>
+                <p>📞 +1 234 567 8900</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">Twitter</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SmartRetail. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
